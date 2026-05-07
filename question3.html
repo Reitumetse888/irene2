@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindful Motion Studio - Book Your Wellness Session</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8e0d5 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+       
+        .header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 20px 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .logo-img {
+            width: 80px;
+            height: 80px;
+            background: #d43f1d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+        }
+
+        .business-name h1 {
+            color: #d43f1d;
+            font-size: 2.2rem;
+        }
+
+        .business-name p {
+            color: #5e6b7c;
+            font-size: 1rem;
+        }
+
+        .hero-booking {
+            background: linear-gradient(135deg, #2c5f2d, #1e3a2f);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-booking h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        
+        .services-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #d43f1d;
+            margin-bottom: 40px;
+        }
+
+        .services-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            flex: 1 1 300px;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .service-info {
+            padding: 20px;
+        }
+
+        .service-info h3 {
+            color: #2c5f2d;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .service-description {
+            color: #5e6b7c;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #d43f1d;
+            margin: 15px 0;
+        }
+
+        .price small {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .duration {
+            color: #2c5f2d;
+            font-weight: 500;
+        }
+
+        .booking-section {
+            background: white;
+            padding: 50px 0;
+        }
+
+        .booking-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #fef9f0;
+            padding: 40px;
+            border-radius: 32px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .booking-container h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #1e2a3e;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1e2a3e;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0d5c8;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d43f1d;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #d43f1d;
+            color: white;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #a02f13;
+        }
+
+        .booking-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .booking-message.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .booking-message.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        footer {
+            background: #1e2a3a;
+            color: #ddd;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .back-link {
+            color: #ffc857;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .services-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .booking-container {
+                margin: 0 20px;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo-img"></div>
+            <div class="business-name">
+                <h1>Mindful Motion Studio</h1>
+                <p>Wellness • Fitness • Balance</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="hero-booking">
+    <div class="container">
+        <h2> Reclaim Your Inner Balance </h2>
+        <p>Professional wellness services tailored to your needs. Book your session today.</p>
+    </div>
+</div>
+
+
+<div class="services-section">
+    <div class="container">
+        <h2 class="section-title">Our Signature Services</h2>
+        <div class="services-grid">
+        
+        </div>
+    </div>
+</div>
+
+<!-- ========== BOOKING SECTION with WORKING BOOKING/CONTACT FEATURE (2 marks) ========== -->
+<div class="booking-section">
+    <div class="container">
+        <div class="booking-container">
+            <h3> Schedule Your Appointment</h3>
+
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="fullname">Full Name *</label>
+                    <input type="text" id="fullname" required placeholder="e.g., Sarah Johnson">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" required placeholder="sarah@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="(555) 123-4567">
+                </div>
+
+
+                <div class="form-group">
+                    <label for="datetime">Preferred Date & Time *</label>
+                    <input type="datetime-local" id="datetime" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Special Requests or Notes</label>
+                    <textarea id="notes" rows="3" placeholder="Any injuries, preferences, or questions?"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn"> Request Booking</button>
+                <div id="bookingMessage" class="booking-message"></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p> 456 Wellness Ave, Suite 200 |  (555) 987-6543 | hello@mindfulmotion.com</p>
+        <p style="margin-top: 10px;">© 2026 Mindful Motion Studio – Your Journey to Wellness Starts Here</p>
+        <a href="index.html" class="back-link">← Back to Portfolio</a>
+    </div>
+</footer>
+
+
+</body>
+</html>

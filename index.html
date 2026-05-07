@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmony Fest 2026 - Community Music Festival</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1e2a3e;
+            background-color: #fef9f0;
+        }
+
+        :root {
+            --primary: #d43f1d;
+            --primary-dark: #a02f13;
+            --secondary: #2c5f2d;
+            --accent: #ffc857;
+            --light-bg: #fff7eb;
+            --dark-text: #1e2a3e;
+            --gray: #5e6b7c;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #f0e1c6;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            border-left: 5px solid var(--primary);
+            padding-left: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo h3 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.6rem;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2c3e2f 0%, #1e3a2f 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://placehold.co/1920x600/2c5f2d/white?text=Festival+Stage') center/cover;
+            opacity: 0.25;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .image-gallery {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .image-gallery img {
+            width: 280px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .image-gallery img:hover {
+            transform: scale(1.02);
+        }
+
+        .info-card {
+            flex: 1;
+            background: #ffe6c7;
+            padding: 20px;
+            border-radius: 30px;
+        }
+
+
+        footer {
+            background: #1e2a3a;
+            color: #ddd;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-content h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        hr {
+            margin: 20px 0;
+            border-color: #2e4a5e;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.8rem;
+            margin-top: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h3> Harmony Fest 2026</h3>
+            <p>Music • Art • Community</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#lineup">Lineup</a></li>
+            <li><a href="#tickets">Tickets</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</div>
+<section class="hero">
+    <div class="container">
+        <h1> Harmony Fest 2026 </h1>
+        <p>June 12–14, 2026 | Central Park Amphitheater</p>
+        <a href="#" class="btn"> Get Early Bird Tickets</a>
+    </div>
+</section>
+
+<section id="about">
+    <div class="container">
+        <h2> About the Festival</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 20px;">
+            <div style="flex: 2;">
+                <p style="font-size:1.1rem; margin-bottom:20px;"><strong>Harmony Fest 2026</strong> brings together local and international artists for a three‑day celebration of music and community. Taking place from June 12-14 at Central Park Amphitheater, this family-friendly festival features five stages showcasing rock, jazz, electronic, and folk performances. Gates open daily at 11 AM, with headliners performing each evening from 7 PM.</p>
+                <p style="font-size:1.1rem;">Beyond the music, attendees can enjoy artisan food trucks, interactive art installations, and workshops led by industry professionals. Proceeds from ticket sales support local music education programs in underfunded schools. Early bird tickets are available now at a 25% discount — don't miss your chance to be part of this unforgettable community experience.</p>
+            </div>
+            <div class="info-card">
+                <h3> Event Details</h3>
+                <p> June 12-14, 2026<br> 11am – 11pm daily<br> Central Park, Main Stage Meadow<br> Early bird til May 1st</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="lineup" style="background: var(--light-bg);">
+    <div class="container">
+        <h2> Festival Moments</h2>
+        <div class="image-gallery">
+            <img src="https://placehold.co/600x400/d43f1d/white?text=Live+Concert+Crowd" alt="Concert crowd enjoying music">
+            <img src="https://placehold.co/600x400/2c5f2d/white?text=Art+Installation" alt="Interactive art installation">
+            <img src="https://placehold.co/600x400/ffc857/1e2a3e?text=Food+Trucks+%26+Vibes" alt="Food trucks and festival goers">
+        </div>
+    </div>
+</section>
+
+<footer id="contact">
+    <div class="footer-content">
+        <div>
+            <h3> Contact Us</h3>
+            <p> 123 Music Lane, Central Park, NY 10001</p>
+            <p> litebohofest2026.com</p>
+            <p> +266 58975201</p>
+            <p>Mon-Fri: 9am - 6pm</p>
+        </div>
+        <div>
+            <h3> Venue Location</h3>
+            <p>Central Park Amphitheater</p>
+            <p>Enter at 72nd Street Entrance</p>
+            <p>New York, NY 10023</p>
+        </div>
+        <div>
+            <h3> Eco-Event</h3>
+            <p>Zero waste goal</p>
+            <p>Carbon offset program</p>
+            <p>Reusable cup initiative</p>
+        </div>
+    </div>
+    <hr>
+    <div class="copyright">
+        <p>&copy; 2026 Harmony Fest – Celebrating Music & Community</p>
+        <a href="index.html" class="back-link">← Back to Portfolio</a>
+    </div>
+</footer>
+</body>
+</html>
